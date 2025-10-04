@@ -1,3 +1,4 @@
+import type { InferPageType } from "fumadocs-core/source";
 import { generate as DefaultImage } from "fumadocs-ui/og";
 import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
@@ -27,7 +28,7 @@ export async function GET(
 }
 
 export function generateStaticParams() {
-  return source.getPages().map((page) => ({
+  return source.getPages().map((page: InferPageType<typeof source>) => ({
     lang: page.locale,
     slug: getPageImage(page).segments,
   }));
