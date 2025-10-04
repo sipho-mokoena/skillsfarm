@@ -18,6 +18,10 @@ declare module "fumadocs-core/source" {
 
   export type Source<T = any> = any;
 
-  export function loader(opts: { baseUrl: string; source: any; plugins?: any[] }): any;
+  export function loader(opts: {
+    baseUrl: string;
+    source: any;
+    plugins?: any[];
+  }): any;
   export type InferPageType<S> = any;
 }
